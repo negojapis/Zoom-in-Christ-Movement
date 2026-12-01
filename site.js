@@ -1,10 +1,9 @@
 // Use uma data ISO 8601 com o fuso do encontro (YYYY-MM-DDTHH:mm:ss-03:00).
-const firstMeeting = '';
+const firstMeeting = '2027-01-16T14:30:00-03:00';
 
 const officialDeadline = Date.parse(firstMeeting);
 const hasMeetingDate = Number.isFinite(officialDeadline);
 const clockStatus = document.getElementById('clock-status');
-const clockNote = document.getElementById('clock-note');
 const clockFields = Object.fromEntries(
   ['days', 'hours', 'minutes', 'seconds'].map(id => [id, document.getElementById(id)])
 );
@@ -17,7 +16,9 @@ function updateCountdown() {
   const format = value => String(value).padStart(2, '0');
 
   if (hasMeetingDate) {
-    clockFields.days.textContent = format(Math.floor(totalSeconds / 86_400));
+    const days = Math.floor(totalSeconds / 86_400);
+    clockFields.days.textContent = format(days);
+    clockFields.days.classList.toggle('is-wide', days >= 100);
     clockFields.hours.textContent = format(Math.floor(totalSeconds / 3600) % 24);
   }
   clockFields.minutes.textContent = format(Math.floor(totalSeconds / 60) % 60);
@@ -31,7 +32,6 @@ function updateCountdown() {
   window.setTimeout(updateCountdown, (remaining % 1000 || 1000) + 1);
 }
 
-if (hasMeetingDate) clockNote.textContent = 'Para o primeiro encontro';
 updateCountdown();
 
 const lens = document.getElementById('lens');

@@ -126,7 +126,10 @@ footer { background: var(--paper); }
 .clock { transform: rotate(-7deg); animation: clock-drift 6s ease-in-out infinite; }
 .clock-unit { font-size: clamp(.59rem, 1.25vw, .85rem); letter-spacing: .07em; }
 .clock-unit strong { min-height: 1.48em; }
+.clock-unit strong.is-wide { font-size: clamp(.92rem, 2.55vw, 3.1rem); }
 .clock-caption strong { background: var(--orange); }
+.clock-address { text-decoration: underline; text-underline-offset: .22em; }
+.clock-address:hover { color: var(--burnt-orange); }
 .text-button { font: 600 .83rem var(--mono); cursor: pointer; color: var(--ink); background: transparent; border: 0; padding: .78rem .35rem; text-decoration: underline; text-underline-offset: .25em; }
 .text-button:hover { color: var(--burnt-orange); }
 button:focus-visible { outline: 3px dashed currentColor; outline-offset: 5px; }
@@ -150,6 +153,7 @@ button:focus-visible { outline: 3px dashed currentColor; outline-offset: 5px; }
   .hero-text { width: min(100%, 540px); }
   .playlist-grid { grid-template-columns: 1fr; }
   .clock-unit strong { font-size: clamp(1.25rem, 6.4vw, 2.85rem); }
+  .clock-unit strong.is-wide { font-size: clamp(1.02rem, 4.8vw, 2.2rem); }
   .lens { right: 2%; bottom: -2.4rem; }
 }
 @media (max-width: 480px) {
